@@ -1,0 +1,363 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background-base: var(--background);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  
+  --color-glass-bg: rgba(15, 15, 20, 0.6);
+  --color-glass-border: rgba(255, 255, 255, 0.06);
+  --color-glass-border-hover: rgba(255, 255, 255, 0.12);
+  --color-primary-orange: #ff5e3a;
+  --color-accent-lime: #d4fc34;
+  --color-accent-emerald: #10b981;
+  --color-accent-sky: #0ea5e9;
+  --color-accent-rose: #f43f5e;
+}
+
+:root {
+  --background: #050507;
+  --foreground: #f4f4f5;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  
+  --card: rgba(18, 18, 22, 0.6);
+  --card-border: rgba(255, 255, 255, 0.06);
+  --card-border-hover: rgba(255, 255, 255, 0.12);
+  
+  --primary: #ff5e3a;
+  --primary-glow: rgba(255, 94, 58, 0.15);
+  
+  --accent: #d4fc34;
+  --accent-glow: rgba(212, 252, 52, 0.15);
+}
+
+/* Premium Eye-Friendly Light Mode Theme */
+:root.light {
+  --background: #f8fafc; /* Comfortable soft slate-blue background, not blindingly white */
+  --foreground: #0f172a; /* Slate 900 for crisp, dark, highly readable text */
+  --muted: #f1f5f9;      /* Slate 100 for highlights */
+  --muted-foreground: #475569; /* Slate 600 for clean subtext labels */
+  
+  --card: #ffffff; /* Solid white cards to cleanly pop out from the soft background */
+  --card-border: #e2e8f0; /* Sharp slate border outline */
+  --card-border-hover: #cbd5e1;
+  
+  --primary-glow: rgba(255, 94, 58, 0.05);
+  --accent-glow: rgba(163, 230, 53, 0.05);
+}
+
+/* Global selector overrides for Light Mode to force static dark/light text readability */
+:root.light .text-zinc-500 {
+  color: #64748b !important; /* Slate 500 */
+}
+:root.light .text-zinc-400 {
+  color: #475569 !important; /* Slate 600 */
+}
+:root.light .text-zinc-300 {
+  color: #1e293b !important; /* Slate 800 */
+}
+:root.light .text-white:not(.glass-btn-primary):not(.glass-btn-primary *):not(.bg-primary-orange *):not(.bg-red-500 *):not(.bg-emerald-500 *):not(.bg-cyan-500 *):not(.bg-orange-500 *) {
+  color: #0f172a !important; /* Slate 900 */
+}
+
+/* Chat Layout Overrides in Light Mode */
+:root.light [class*="bg-white"] {
+  background-color: #f1f5f9 !important; /* Assistant bubble in soft slate-gray */
+  border-color: #e2e8f0 !important;
+}
+
+:root.light [class*="bg-white"],
+:root.light [class*="bg-white"] p,
+:root.light [class*="bg-white"] span,
+:root.light [class*="bg-white"] div {
+  color: #1e293b !important; /* Dark slate text for high contrast */
+}
+
+:root.light [class*="bg-primary-orange"] {
+  background-color: rgba(255, 94, 58, 0.08) !important; /* User bubble in custom orange tint */
+  border-color: rgba(255, 94, 58, 0.18) !important;
+}
+
+:root.light [class*="bg-primary-orange"],
+:root.light [class*="bg-primary-orange"] p,
+:root.light [class*="bg-primary-orange"] span,
+:root.light [class*="bg-primary-orange"] div {
+  color: #9a2b06 !important; /* Dark rust-orange text for perfect contrast */
+}
+
+:root.light .bg-black\/10 {
+  background-color: #f1f5f9 !important; /* Suggestion bar wrapper */
+}
+
+:root.light button.flex-shrink-0 {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  color: #334155 !important;
+}
+
+:root.light button.flex-shrink-0:hover {
+  background-color: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+}
+
+:root.light .bg-black\/30 {
+  background-color: #f8fafc !important; /* Chat Header background */
+  border-bottom-color: #e2e8f0 !important;
+}
+
+:root.light .bg-black\/25 {
+  background-color: #ffffff !important; /* Chat Input Form background */
+  border-top-color: #e2e8f0 !important;
+}
+
+:root.light .glass-input {
+  background-color: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+:root.light .glass-input:focus {
+  background-color: #ffffff !important;
+  border-color: #ff5e3a !important;
+}
+
+:root.light .bg-black\/40 {
+  background-color: #ffffff !important; /* Sidebar Info inner wrapper background */
+}
+
+:root.light .border-white\/5 {
+  border-color: #e2e8f0 !important;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+/* Custom Glassmorphism Panel styles */
+.glass-panel {
+  background: rgba(15, 15, 20, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+}
+
+:root.light .glass-panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.05);
+}
+
+.glass-panel-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-panel-hover:hover {
+  background: rgba(22, 22, 28, 0.65);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 45px -8px rgba(255, 94, 58, 0.04);
+  transform: translateY(-2px);
+}
+
+:root.light .glass-panel-hover:hover {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 15px 35px -10px rgba(15, 23, 42, 0.08);
+}
+
+/* Glassmorphism Inputs */
+.glass-input {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  color: #ffffff;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-left: 16px;
+  padding-right: 16px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root.light .glass-input {
+  background: rgba(0, 0, 0, 0.015);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: #09090b;
+}
+
+.glass-input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(255, 94, 58, 0.2);
+}
+
+:root.light .glass-input:focus {
+  background: rgba(0, 0, 0, 0.025);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(255, 94, 58, 0.1);
+}
+
+.glass-input::placeholder {
+  color: #71717a;
+}
+
+:root.light .glass-input::placeholder {
+  color: #94a3b8;
+}
+
+/* Premium Glass Buttons */
+.glass-btn-primary {
+  background: linear-gradient(135deg, #ff5e3a, #ff451a);
+  color: #ffffff !important;
+  font-weight: 600;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 20px 0 rgba(255, 94, 58, 0.25);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 25px 0 rgba(255, 94, 58, 0.35);
+  background: linear-gradient(135deg, #ff6c4a, #ff5126);
+}
+
+.glass-btn-primary:active {
+  transform: translateY(1px);
+}
+
+.glass-btn-secondary {
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  font-weight: 500;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root.light .glass-btn-secondary {
+  background: rgba(0, 0, 0, 0.02);
+  color: #09090b;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+.glass-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+:root.light .glass-btn-secondary:hover {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Glow Elements */
+.glow-radial-orange {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 94, 58, 0.12) 0%, rgba(255, 94, 58, 0) 70%);
+  filter: blur(50px);
+  pointer-events: none;
+}
+
+:root.light .glow-radial-orange {
+  background: radial-gradient(circle, rgba(255, 94, 58, 0.03) 0%, rgba(255, 94, 58, 0) 70%);
+}
+
+.glow-radial-lime {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 252, 52, 0.09) 0%, rgba(212, 252, 52, 0) 70%);
+  filter: blur(50px);
+  pointer-events: none;
+}
+
+:root.light .glow-radial-lime {
+  background: radial-gradient(circle, rgba(163, 230, 53, 0.03) 0%, rgba(163, 230, 53, 0) 70%);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(5, 5, 7, 0.3);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+:root.light ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.08);
+}
+:root.light ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.16);
+}
+
+/* Navigation Blur */
+.nav-blur {
+  background: rgba(5, 5, 7, 0.5);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+:root.light .nav-blur {
+  background: rgba(255, 255, 255, 0.7);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* Login Tab Bar Custom Styles */
+.login-tab-container {
+  background-color: #09090b; /* bg-zinc-950 */
+  border-color: rgba(255, 255, 255, 0.05); /* border-white/5 */
+}
+
+.login-tab-btn {
+  color: #a1a1aa; /* text-zinc-400 */
+}
+
+.login-tab-btn:hover {
+  color: #e4e4e7; /* text-zinc-200 */
+}
+
+.login-tab-btn.active {
+  background-color: #27272a; /* bg-zinc-800 */
+  color: #ffffff !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* Light Mode Overrides for Login Tabs */
+:root.light .login-tab-container {
+  background-color: #f1f5f9 !important; /* bg-slate-100 */
+  border-color: #e2e8f0 !important; /* border-slate-200 */
+}
+
+:root.light .login-tab-btn {
+  color: #475569 !important; /* text-slate-600 */
+}
+
+:root.light .login-tab-btn:hover {
+  color: #0f172a !important; /* text-slate-900 */
+}
+
+:root.light .login-tab-btn.active {
+  background-color: #ffffff !important; /* bg-white */
+  color: #0f172a !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03) !important;
+}

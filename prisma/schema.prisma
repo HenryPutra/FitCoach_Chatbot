@@ -1,0 +1,92 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model UserProfile {
+  id            String        @id // Matches Supabase Auth User ID
+  email         String        @unique
+  fullName      String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  
+  // Fitness profile parameters
+  fitnessLevel  String        // BEGINNER, INTERMEDIATE, ADVANCED
+  fitnessGoal   String        // LOSE_WEIGHT, BUILD_MUSCLE, GET_FIT, IMPROVE_ENDURANCE
+  equipment     String[]      // BODYWEIGHT, DUMBBELLS, BARBELL, GYM_MACHINES, etc.
+  injuries      String[]      // Optional injury constraints
+  preferredDays Int           // Number of days per week (e.g. 3, 4, 5)
+  
+  workoutPlans  WorkoutPlan[]
+  workoutLogs   WorkoutLog[]
+  chatSessions  ChatSession[]
+}
+
+model WorkoutPlan {
+  id           String        @id @default(uuid())
+  userId       String
+  user         UserProfile   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name         String        // e.g., "3-Day Hypertrophy Split"
+  description  String?       // AI-generated summary
+  isActive     Boolean       @default(false)
+  createdAt    DateTime      @default(now())
+  
+  days         WorkoutDay[]
+  workoutLogs  WorkoutLog[]
+}
+
+model WorkoutDay {
+  id            String       @id @default(uuid())
+  workoutPlanId String
+  workoutPlan   WorkoutPlan  @relation(fields: [workoutPlanId], references: [id], onDelete: Cascade)
+  dayName       String       // e.g., "Day 1: Upper Body Push"
+  exercises     Exercise[]
+}
+
+model Exercise {
+  id           String        @id @default(uuid())
+  workoutDayId String
+  workoutDay   WorkoutDay    @relation(fields: [workoutDayId], references: [id], onDelete: Cascade)
+  name         String        // e.g., "Incline Dumbbell Press"
+  sets         Int
+  reps         String        // e.g., "8-12" or "AMRAP"
+  restSeconds  Int           @default(60)
+  targetMuscle String        // e.g., "Chest"
+  instructions String?       // Step-by-step description
+}
+
+model WorkoutLog {
+  id            String       @id @default(uuid())
+  userId        String
+  user          UserProfile  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workoutPlanId String
+  workoutPlan   WorkoutPlan  @relation(fields: [workoutPlanId], references: [id], onDelete: Cascade)
+  loggedAt      DateTime     @default(now())
+  durationMins  Int
+  notes         String?
+}
+
+model ChatSession {
+  id        String        @id @default(uuid())
+  userId    String
+  user      UserProfile   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String        @default("New Coaching Session")
+  createdAt DateTime      @default(now())
+  messages  ChatMessage[]
+}
+
+model ChatMessage {
+  id            String      @id @default(uuid())
+  chatSessionId String
+  chatSession   ChatSession @relation(fields: [chatSessionId], references: [id], onDelete: Cascade)
+  role          String      // "user" or "assistant"
+  content       String      // Text of the message
+  createdAt     DateTime    @default(now())
+}
